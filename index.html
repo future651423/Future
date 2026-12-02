@@ -65,6 +65,26 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .win.lose .w3{display:none}
 .again{position:relative;background:#111;color:#fff;margin-top:2vh}
 .win.lose .again{background:var(--or);color:#111}
+.lb{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;gap:2vh;padding:clamp(18px,4vh,40px) clamp(16px,5vw,64px);z-index:15}
+.lb.show{display:flex}
+.lb h2{margin:0;font-size:clamp(30px,4.4vw,56px);font-weight:900;line-height:1.1}
+.lb h2 em{font-style:normal;color:var(--or)}
+.rows{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:clamp(44px,5vw,64px) minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--panel);border-radius:16px;padding:10px 18px;border:3px solid transparent;font-size:clamp(18px,2.2vw,28px)}
+.row.me{border-color:var(--or);background:#2a1a10}
+.rk{font:900 clamp(20px,2.6vw,32px) 'Orbitron',sans-serif;color:var(--mute);text-align:center}
+.row:nth-child(1) .rk{color:var(--gold)}.row:nth-child(2) .rk{color:var(--silver)}.row:nth-child(3) .rk{color:var(--bronze)}
+.nm{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{display:flex;align-items:center;gap:10px;font:900 clamp(22px,3vw,36px) 'Orbitron',sans-serif;color:var(--led);direction:ltr}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.gap{text-align:center;color:var(--mute);font-size:22px;line-height:1}
+.empty{color:var(--mute);font-size:22px;text-align:center;padding:6vh 0}
+.lbBar{display:flex;gap:12px;flex-wrap:wrap}
+.lbBar .btn{flex:1}
+.winBtns{position:relative;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:2vh}
+.winBtns .again{margin-top:0}
+.lbGo{background:#fff;color:#111}
+.danger{background:#3a1512;color:#ff8a80}
 .set{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .set.show{display:flex}
 .card{background:var(--panel);border-radius:22px;padding:24px;width:min(420px,100%);display:flex;flex-direction:column;gap:14px}
@@ -81,6 +101,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
   <header>
     <div><div class="brand">SMART HOOP</div><div class="sub">تحدي الـ60 ثانية · EE 251</div></div>
     <div class="tools">
+      <button class="ic" id="lbBtn" aria-label="لوحة المتصدرين"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></button>
       <button class="ic" id="setBtn" aria-label="الإعدادات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="ic" id="fsBtn" aria-label="ملء الشاشة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
     </div>
@@ -114,7 +135,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
   <div class="w1" id="w1">مبروك! 🎉</div>
   <div class="w2" id="w2"></div>
   <div class="w3" id="w3"></div>
-  <button class="btn again" id="again">لاعبة جديدة</button>
+  <div class="winBtns"><button class="btn lbGo" id="toLb">لوحة المتصدرين 📊</button><button class="btn again" id="again">لاعبة جديدة</button></div>
+</div>
+
+<div class="lb" id="lb">
+  <h2>لوحة <em>المتصدرين</em> 🏆</h2>
+  <ol class="rows" id="rows"></ol>
+  <div class="lbBar"><button class="btn go" id="lbBack">لاعبة جديدة</button></div>
 </div>
 
 <div class="set" id="set">
@@ -124,6 +151,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
     <label>الفضية من <input type="number" id="tS" min="1" max="99" inputmode="numeric"></label>
     <label>الذهبية من <input type="number" id="tG" min="1" max="99" inputmode="numeric"></label>
     <small>الكيبورد: مسافة أو ↑ = هدف، ↓ = نقص، Enter = النتيجة، Esc = إغلاق</small>
+    <button class="btn danger" id="clearLb">مسح لوحة المتصدرين</button>
     <button class="btn go" id="saveSet">حفظ</button>
   </div>
 </div>
@@ -132,7 +160,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 {
 const $=id=>document.getElementById(id);
 if(/tiiny\.(site|host)$/.test(location.hostname))document.body.classList.add('hosted');
-let score=0,shown=false;
+let score=0,shown=false,lastId=null,board=[];
+try{const b=JSON.parse(localStorage.getItem('sh-lb'));if(Array.isArray(b))board=b}catch(e){}
+const saveLb=()=>{try{localStorage.setItem('sh-lb',JSON.stringify(board))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let th={b:1,s:5,g:10};
 try{const s=JSON.parse(localStorage.getItem('sh-th'));if(s&&s.b&&s.s&&s.g)th=s}catch(e){}
 const tiers=()=>[
@@ -161,6 +192,9 @@ function add(d){
   if(d>0&&after&&(!before||before.k!==after.k))toast(after);
 }
 function reveal(){
+  if(shown)return;
+  $('toast').classList.remove('show');
+  if(score>0){const e={id:Date.now(),n:nm()||'لاعبة',s:score};board.push(e);saveLb();lastId=e.id}else lastId=null;
   const t=tierOf(score),w=$('win');
   if(t){
     w.classList.remove('lose');w.style.setProperty('--c',t.c);
@@ -177,6 +211,20 @@ function reveal(){
 }
 function closeWin(){$('win').classList.remove('show');shown=false;score=0;$('name').value='';render();stopFx();$('name').focus()}
 
+function showLb(){
+  const sorted=[...board].sort((a,b)=>b.s-a.s||a.id-b.id);
+  const top=sorted.slice(0,10);
+  const row=(e,i)=>{const t=tierOf(e.s);return `<li class="row${e.id===lastId?' me':''}"><span class="rk">${i+1}</span><span class="nm">${esc(e.n)}</span><span class="sc"><span class="dot" style="--c:${t?t.c:'#555'}"></span>${pad(e.s)}</span></li>`};
+  let h=top.map(row).join('');
+  const myRank=sorted.findIndex(e=>e.id===lastId);
+  if(myRank>=10)h+=`<li class="gap">⋮</li>`+row(sorted[myRank],myRank).replace('<li class="row me">',`<li class="row me" style="counter-reset:none">`);
+  $('rows').innerHTML=h||'<li class="empty">ما فيه نتائج للحين، كوني أول وحدة! 🏀</li>';
+  if(myRank>=10){const r=$('rows').lastElementChild.querySelector('.rk');r.textContent=myRank+1}
+  $('lbBack').textContent=shown?'لاعبة جديدة':'رجوع للعبة';
+  $('win').classList.remove('show');stopFx();
+  $('lb').classList.add('show');
+}
+function closeLb(){$('lb').classList.remove('show');if(shown)closeWin()}
 let raf;
 function confetti(t){
   const cv=$('fx'),ctx=cv.getContext('2d');
@@ -196,6 +244,10 @@ $('minus').addEventListener('click',()=>add(-1));
 $('reset').addEventListener('click',()=>{score=0;render()});
 $('go').addEventListener('click',reveal);
 $('again').addEventListener('click',closeWin);
+$('toLb').addEventListener('click',showLb);
+$('lbBtn').addEventListener('click',showLb);
+$('lbBack').addEventListener('click',closeLb);
+let clr=0;$('clearLb').addEventListener('click',()=>{if(!clr){clr=1;$('clearLb').textContent='متأكدة؟ اضغطي مرة ثانية للمسح';setTimeout(()=>{clr=0;$('clearLb').textContent='مسح لوحة المتصدرين'},3000)}else{board=[];saveLb();clr=0;$('clearLb').textContent='تم المسح ✓'}});
 $('fsBtn').addEventListener('click',()=>{try{const d=document;if(d.fullscreenElement){d.exitFullscreen()}else{(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen).call(d.documentElement)?.catch?.(()=>{})}}catch(e){}});
 $('setBtn').addEventListener('click',()=>{$('tB').value=th.b;$('tS').value=th.s;$('tG').value=th.g;$('set').classList.add('show')});
 $('saveSet').addEventListener('click',()=>{
@@ -209,9 +261,10 @@ $('name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 addEventListener('keydown',e=>{
   if(e.target.id==='name')return;
   if($('set').classList.contains('show')){if(e.key==='Escape')$('set').classList.remove('show');return}
+  if($('lb').classList.contains('show')){if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();closeLb()}return}
   if(e.key===' '||e.key==='ArrowUp'||e.key==='+'){e.preventDefault();add(1)}
   else if(e.key==='ArrowDown'||e.key==='-'||e.key==='Backspace'){e.preventDefault();add(-1)}
-  else if(e.key==='Enter'){e.preventDefault();shown?closeWin():reveal()}
+  else if(e.key==='Enter'){e.preventDefault();shown?showLb():reveal()}
   else if(e.key==='Escape'&&shown)closeWin();
 });
 render();
